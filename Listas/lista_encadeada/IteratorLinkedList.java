@@ -15,4 +15,5 @@ public class IteratorLinkedList implements Iterator {
         int data = this.currentNode.getData();
         this.currentNode = this.currentNode.getNext();
         return data;
+    }
 }

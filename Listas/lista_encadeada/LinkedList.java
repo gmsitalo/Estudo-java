@@ -20,5 +20,5 @@ public interface LinkedList {
 	@Override
 	public String toString();
 
-	Iterator getIterator();
+	public Iterator getIterator();
 }

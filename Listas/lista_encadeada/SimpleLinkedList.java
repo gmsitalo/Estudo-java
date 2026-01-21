@@ -70,4 +70,56 @@ public class SimpleLinkedList implements LinkedList{
         this.listLength -= 1;
         return true;
     }
+    @Override
+public boolean removeAfter(int position) {
+    if (position < 0 || position >= this.listLength - 1) {
+        return false;
+    }
+    Node currentNode = this.firstNode;
+    for (int i = 0; i < position; i++) {
+        currentNode = currentNode.getNext();
+    }
+    Node nodeToRemove = currentNode.getNext();
+    currentNode.setNext(nodeToRemove.getNext());
+    this.listLength--;
+    return true;
+    }
+    @Override
+    public int getData(int position) {
+        if (position < 0 || position >= this.listLength) {
+            throw new IndexOutOfBoundsException("Invalid position");
+        }
+        Node dataNode = this.firstNode;
+        for (int i = 0; i < position; i++) {
+            dataNode = dataNode.getNext();
+        }
+        return dataNode.getData();
+    }
+    @Override
+    public int getTotal() {
+        int total = 0;
+        IteratorLinkedList tempIterator = new IteratorLinkedList(this.firstNode);
+        while (tempIterator.hasNext()) {
+            total = tempIterator.getNextElement() + total;
+        }
+        return total;
+    }
+    @Override
+    public Iterator getIterator() {
+        return new IteratorLinkedList(this.firstNode);
+    }
+    @Override
+	public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        Iterator iter = getIterator();
+        while (iter.hasNext()) {
+            sb.append(iter.getNextElement());
+            if (iter.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
+    }
 }
