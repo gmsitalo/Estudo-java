@@ -1,19 +1,19 @@
 package lista_encadeada;
 
 public interface LinkedList { 
-    public void addFirst(int dado);
+    public void addFirst(int data);
 	
-	public void addLast(int dado);
+	public void addLast(int data);
 	
-	public boolean insertAfter(int posicaoInclusao, int dado);
+	public boolean insertAfter(int inclusionPosition, int data);
 	
 	public boolean removeFirst();
 	
 	public boolean removeLast();
 	
-	public boolean removeAfter(int posicao);
+	public boolean removeAfter(int position);
 	
-	public int getData(int posicao);
+	public int getData(int position);
 	
 	public int getTotal();
 	
