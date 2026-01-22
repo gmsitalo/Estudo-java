@@ -1,14 +1,14 @@
 package lista_encadeada;
 
 public class SimpleLinkedList implements LinkedList{
-    int listLength;
+    int listLength = 0;
     IteratorLinkedList iterator;
     Node firstNode;
 
     public SimpleLinkedList(int data) {
         Node supportNode = new Node(data);
         firstNode = supportNode;
-        this.listLength += 1;
+        this.listLength ++;
         iterator = new IteratorLinkedList(supportNode);
     }
     @Override
@@ -16,7 +16,7 @@ public class SimpleLinkedList implements LinkedList{
         Node supportNode = new Node(data);
         supportNode.setNext(firstNode);
         this.firstNode = supportNode;
-        this.listLength += 1;
+        this.listLength ++;
     }
     @Override
     public void addLast(int data) {
@@ -26,7 +26,7 @@ public class SimpleLinkedList implements LinkedList{
         }
         Node newNode = new Node(data);
         currentNode.setNext(newNode);
-        this.listLength += 1;
+        this.listLength ++;
     }
     @Override
     public boolean insertAfter(int inclusionPosition, int data) {
@@ -37,9 +37,10 @@ public class SimpleLinkedList implements LinkedList{
         for (int i = 0; i < inclusionPosition; i++) {
             currentNode = currentNode.getNext();
         }
-        Node newNode = new Node(data);
-        currentNode.setNext(newNode);
-        this.listLength += 1;
+        Node newNode2 = new Node(data);
+        newNode2.setNext(currentNode.getNext());
+        currentNode.setNext(newNode2);
+        this.listLength ++;
         return true;
     }
     @Override
