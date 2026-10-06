@@ -1,4 +1,4 @@
-package lista_encadeada;
+package com.github.gmsitalo.estudo.listas.listaencadeada;
 
 public interface LinkedList { 
     public void addFirst(int data);
@@ -20,5 +20,5 @@ public interface LinkedList {
 	@Override
 	public String toString();
 
-	public Iterator getIterator();
+	public LinkedListIterator getIterator();
 }

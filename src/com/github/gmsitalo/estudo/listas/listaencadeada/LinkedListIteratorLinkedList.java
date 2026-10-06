@@ -1,9 +1,9 @@
-package lista_encadeada;
+package com.github.gmsitalo.estudo.listas.listaencadeada;
 
-public class IteratorLinkedList implements Iterator {
+public class LinkedListIteratorLinkedList implements LinkedListIterator {
     Node currentNode;
 
-    public IteratorLinkedList (Node node) {
+    public LinkedListIteratorLinkedList(Node node) {
         this.currentNode = node;
     }
     @Override

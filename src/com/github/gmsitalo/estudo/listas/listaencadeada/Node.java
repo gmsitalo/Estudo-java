@@ -1,4 +1,4 @@
-package lista_encadeada;
+package com.github.gmsitalo.estudo.listas.listaencadeada;
 
 public class Node {
     private int data;

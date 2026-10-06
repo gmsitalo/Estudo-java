@@ -1,5 +1,13 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
 # VS Code
 .vscode/
+
+# Java / build
+out/
+*.class
 
 # Arquivos de sistema
 .DS_Store

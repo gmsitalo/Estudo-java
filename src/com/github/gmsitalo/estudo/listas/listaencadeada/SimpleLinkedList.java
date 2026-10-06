@@ -1,15 +1,15 @@
-package lista_encadeada;
+package com.github.gmsitalo.estudo.listas.listaencadeada;
 
 public class SimpleLinkedList implements LinkedList{
     int listLength = 0;
-    IteratorLinkedList iterator;
+    LinkedListIteratorLinkedList iterator;
     Node firstNode;
 
     public SimpleLinkedList(int data) {
         Node supportNode = new Node(data);
         firstNode = supportNode;
         this.listLength ++;
-        iterator = new IteratorLinkedList(supportNode);
+        iterator = new LinkedListIteratorLinkedList(supportNode);
     }
     @Override
     public void addFirst(int data) {
@@ -99,21 +99,21 @@ public boolean removeAfter(int position) {
     @Override
     public int getTotal() {
         int total = 0;
-        IteratorLinkedList tempIterator = new IteratorLinkedList(this.firstNode);
+        LinkedListIteratorLinkedList tempIterator = new LinkedListIteratorLinkedList(this.firstNode);
         while (tempIterator.hasNext()) {
             total = tempIterator.getNextElement() + total;
         }
         return total;
     }
     @Override
-    public Iterator getIterator() {
-        return new IteratorLinkedList(this.firstNode);
+    public LinkedListIterator getIterator() {
+        return new LinkedListIteratorLinkedList(this.firstNode);
     }
     @Override
 	public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("[");
-        Iterator iter = getIterator();
+        LinkedListIterator iter = getIterator();
         while (iter.hasNext()) {
             sb.append(iter.getNextElement());
             if (iter.hasNext()) {
