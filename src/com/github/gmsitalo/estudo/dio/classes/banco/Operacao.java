@@ -1,4 +1,4 @@
-package com.github.gmsitalo.estudo.dio.classes;
+package com.github.gmsitalo.estudo.dio.classes.banco;
 
 public class Operacao {
     public static void main() {
