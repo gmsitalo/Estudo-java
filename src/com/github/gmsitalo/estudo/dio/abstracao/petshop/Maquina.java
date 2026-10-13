@@ -85,7 +85,7 @@ public class Maquina {
     }
 
     public boolean abastecerComAgua(int quantidade) {
-        if (nivelReservatorioAgua > (capacidadeReservatorioAgua - capacidadeMaximaAbastecimento)) {
+        if (this.nivelReservatorioAgua > (capacidadeReservatorioAgua - capacidadeMaximaAbastecimento)) {
             System.out.println("Não há capacidade para mais água.");
             return false;
         }
@@ -99,7 +99,7 @@ public class Maquina {
     }
 
     public boolean abastecerComShampoo(int quantidade) {
-        if (nivelReservatorioAgua > (capacidadeReservatorioShampoo - capacidadeMaximaAbastecimento)) {
+        if (this.nivelReservatorioAgua > (capacidadeReservatorioShampoo - capacidadeMaximaAbastecimento)) {
             System.out.println("Não há capacidade para mais Shampoo.");
             return false;
         }
