@@ -1,9 +1,9 @@
 package com.github.gmsitalo.estudo.dio.abstracao.petshop;
 
 public class Maquina {
-    private static final int capacidadeReservatorioAgua = 30;
-    private static final int capacidadeReservatorioShampoo = 10;
-    private static final int capacidadeMaximaAbastecimento = 2;
+    private static final int CAPACIDADE_MAXIMA_AGUA = 30;
+    private static final int CAPACIDADE_MAXIMA_SHAMPOO = 10;
+    private static final int QUANTIDADE_ABASTECIMENTO = 2;
     private int nivelReservatorioAgua, nivelReservatorioShampoo;
     private boolean limpa, ligada;
     private Pet pet;
@@ -17,9 +17,6 @@ public class Maquina {
 
     public boolean temPet() {
         return this.pet != null;
-    }
-    private boolean taLimpa() {
-        return limpa;
     }
     public boolean darBanho() {
         if (!this.temPet()) {
@@ -63,17 +60,28 @@ public class Maquina {
             System.out.println("Não há pets no banho.");
             return false;
         }
-        this.pet.setLimpo(true);
-        this.retirarPet();
+        if (!this.ligada) {
+            System.out.println("O banho ainda não foi iniciado.");
+            return false;
+        }
         this.nivelReservatorioAgua -= 10;
         this.nivelReservatorioShampoo -= 2;
+        this.pet.setLimpo(true);
         this.ligada = false;
         return true;
     }
 
     public boolean adicionarPet(Pet novoPet) {
+        if (novoPet == null) {
+            System.out.println("Pet inválido.");
+            return false;
+        }
         if(this.temPet()) {
             System.out.println("Já há um pet ná máquina.");
+            return false;
+        }
+        if (!this.limpa) {
+            System.out.println("A máquina está suja. Faça a limpeza antes de colocar outro pet.");
             return false;
         }
         if (novoPet.isLimpo()) {
@@ -84,31 +92,23 @@ public class Maquina {
         return true;
     }
 
-    public boolean abastecerComAgua(int quantidade) {
-        if (this.nivelReservatorioAgua > (capacidadeReservatorioAgua - capacidadeMaximaAbastecimento)) {
+    public boolean abastecerComAgua() {
+        if (this.nivelReservatorioAgua > (CAPACIDADE_MAXIMA_AGUA - QUANTIDADE_ABASTECIMENTO)) {
             System.out.println("Não há capacidade para mais água.");
             return false;
         }
-        if (quantidade > capacidadeMaximaAbastecimento) {
-            System.out.println("Diminua a quantidade que será adicionada.");
-            return false;
-        }
         System.out.println("Quantidade adicionada.");
-        this.nivelReservatorioAgua += quantidade;
+        this.nivelReservatorioAgua += QUANTIDADE_ABASTECIMENTO;
         return true;
     }
 
-    public boolean abastecerComShampoo(int quantidade) {
-        if (this.nivelReservatorioAgua > (capacidadeReservatorioShampoo - capacidadeMaximaAbastecimento)) {
+    public boolean abastecerComShampoo() {
+        if (this.nivelReservatorioShampoo > (CAPACIDADE_MAXIMA_SHAMPOO - QUANTIDADE_ABASTECIMENTO)) {
             System.out.println("Não há capacidade para mais Shampoo.");
             return false;
         }
-        if (quantidade > capacidadeMaximaAbastecimento) {
-            System.out.println("Diminua a quantidade adicionada.");
-            return false;
-        }
         System.out.println("Quantidade adicionada.");
-        this.nivelReservatorioShampoo += quantidade;
+        this.nivelReservatorioShampoo += QUANTIDADE_ABASTECIMENTO;
         return true;
     }
 
@@ -122,6 +122,10 @@ public class Maquina {
             System.out.println("A máquina está ligada.");
             return false;
         }
+        if (this.temPet()) {
+            System.out.println("Não é possível limpar a máquina com um pet dentro.");
+            return false;
+        }
         if (this.isLimpa()) {
             System.out.println("A máquina já está limpa");
             return false;
@@ -130,7 +134,17 @@ public class Maquina {
             System.out.println("Cheque os reservatórios, quantidade insuficiente.");
             return false;
         }
+        this.nivelReservatorioAgua -= 3;
+        this.nivelReservatorioShampoo -= 1;
         this.limpa = true;
         return true;
+    }
+
+    public int getNivelReservatorioShampoo() {
+        return nivelReservatorioShampoo;
+    }
+
+    public int getNivelReservatorioAgua() {
+        return nivelReservatorioAgua;
     }
 }
