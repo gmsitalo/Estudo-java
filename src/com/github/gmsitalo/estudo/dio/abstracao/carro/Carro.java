@@ -1,4 +1,4 @@
-package com.github.gmsitalo.estudo.dio.classes.carro;
+package com.github.gmsitalo.estudo.dio.abstracao.carro;
 
 public class Carro {
     private int velocidade, marcha;
