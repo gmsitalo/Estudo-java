@@ -1,4 +1,4 @@
-package com.github.gmsitalo.estudo.dio.classes.banco;
+package com.github.gmsitalo.estudo.dio.abstracao.banco;
 
 public class Conta {
     private double saldo;
