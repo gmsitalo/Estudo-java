@@ -5,9 +5,10 @@ public class Pet {
     private double peso;
     private boolean limpo;
 
-    public Pet(String nome, double peso) {
+    public Pet(String nome, double peso, boolean islimpo) {
         this.nome = nome;
         this.peso = peso;
+        this.limpo = islimpo;
     }
 
     public String getNome() {

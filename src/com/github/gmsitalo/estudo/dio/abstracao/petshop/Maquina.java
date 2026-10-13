@@ -8,20 +8,30 @@ public class Maquina {
     private boolean limpa, ligada;
     private Pet pet;
 
+    public Maquina(int nivelReservatorioAgua, int nivelReservatorioShampoo) {
+        this.nivelReservatorioAgua = nivelReservatorioAgua;
+        this.nivelReservatorioShampoo = nivelReservatorioShampoo;
+        this.limpa = true;
+    }
+
+
     public boolean temPet() {
-        return Pet != null;
+        return this.pet != null;
     }
     private boolean taLimpa() {
         return limpa;
     }
     public boolean darBanho() {
-
         if (!this.temPet()) {
             System.out.println("Não há um pet ná máquina.");
             return false;
         }
-        if (!limpa) {
-            System.out.println("Limpe a máquina");
+        if (this.isLigada()) {
+            System.out.println("A máquina já está ligada.");
+            return false;
+        }
+        if (!this.limpa) {
+            System.out.println("Limpe a máquina.");
             return false;
         }
         if (this.nivelReservatorioAgua < 10 || this.nivelReservatorioShampoo < 2) {
@@ -30,6 +40,7 @@ public class Maquina {
         }
         this.ligada = true;
         System.out.println("Banho iniciado.");
+        return true;
     }
 
     public boolean retirarPet() {
@@ -40,6 +51,7 @@ public class Maquina {
         if (!this.pet.isLimpo()) {
             this.limpa = false;
             this.pet = null;
+            this.ligada = false;
             return true;
         }
         this.pet = null;
@@ -48,7 +60,7 @@ public class Maquina {
 
     public boolean finalizarBanho () {
         if(!this.temPet()) {
-            System.out.println("Não há pets no banho. Inicie o banho.");
+            System.out.println("Não há pets no banho.");
             return false;
         }
         this.pet.setLimpo(true);
@@ -59,11 +71,17 @@ public class Maquina {
         return true;
     }
 
-    public void adicionarPet(Pet novoPet) {
+    public boolean adicionarPet(Pet novoPet) {
         if(this.temPet()) {
             System.out.println("Já há um pet ná máquina.");
+            return false;
+        }
+        if (novoPet.isLimpo()) {
+            System.out.println("O pet já está limpo.");
+            return false;
         }
         this.pet = novoPet;
+        return true;
     }
 
     public boolean abastecerComAgua(int quantidade) {
@@ -72,7 +90,7 @@ public class Maquina {
             return false;
         }
         if (quantidade > capacidadeMaximaAbastecimento) {
-            System.out.println("Diminua a quantidade adicionada.");
+            System.out.println("Diminua a quantidade que será adicionada.");
             return false;
         }
         System.out.println("Quantidade adicionada.");
@@ -95,11 +113,16 @@ public class Maquina {
     }
 
     private boolean isLigada() {
-        return ligada;
+        return this.ligada;
     }
+    private boolean isLimpa() { return this.limpa; }
 
     public boolean limparMaquina() {
-        if (this.limpa) {
+        if (this.isLigada()) {
+            System.out.println("A máquina está ligada.");
+            return false;
+        }
+        if (this.isLimpa()) {
             System.out.println("A máquina já está limpa");
             return false;
         }
@@ -110,7 +133,4 @@ public class Maquina {
         this.limpa = true;
         return true;
     }
-
-
-
 }
