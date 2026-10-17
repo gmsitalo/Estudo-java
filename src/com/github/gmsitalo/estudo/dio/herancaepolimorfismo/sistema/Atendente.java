@@ -13,10 +13,16 @@ public class Atendente extends Funcionario{
     }
 
     public int getValorCaixa() {
+        if (!this.isLogged()) {
+            throw new IllegalAccessException("Realize o login.")
+        }
         return valorCaixa;
     }
 
-    public void setValorCaixa(int valorCaixa) {
-        this.valorCaixa = valorCaixa;
+    public void receberPagamento(int valor) {
+        if (!this.isLogged()) {
+            throw new IllegalAccessException("Realize o login.")
+        }
+        this.valorCaixa += valor;
     }
 }
