@@ -12,16 +12,16 @@ public class Atendente extends Funcionario{
         return false;
     }
 
-    public int getValorCaixa() {
+    public int fecharCaixa() throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
         return valorCaixa;
     }
 
-    public void receberPagamento(int valor) {
+    public void receberPagamento(int valor) throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
         this.valorCaixa += valor;
     }

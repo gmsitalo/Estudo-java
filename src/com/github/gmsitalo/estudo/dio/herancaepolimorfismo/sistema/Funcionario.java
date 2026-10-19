@@ -11,25 +11,24 @@ public abstract class Funcionario {
         this.logged = false;
     }
 
-    public String getNome() {
+    public String getNome() throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
         return nome;
     }
 
-    public String getEmail() {
+    public String getEmail() throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
 
         return email;
     }
 
-
-    public void setNome(String nome) {
+    public void setNome(String nome) throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("O email é obrigatório.");
