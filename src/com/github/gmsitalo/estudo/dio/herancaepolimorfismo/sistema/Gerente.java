@@ -10,4 +10,11 @@ public class Gerente extends Funcionario{
     public boolean isAdministrador() {
         return true;
     }
+
+    public int consultarVendas(Vendedor vendedor) throws IllegalAccessException {
+        if (!this.isLogged()) {
+            throw new IllegalAccessException("Realize o login.");
+        }
+        return vendedor.consultarVendas();
+    }
 }

@@ -12,17 +12,17 @@ public class Vendedor extends Funcionario{
         return false;
     }
 
-    public int getQuantidadeVendas() {
+    public int consultarVendas() throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
-        return quantidadeVendas;
+        return this.quantidadeVendas;
     }
 
-    public void setQuantidadeVendas(int quantidadeVendas) {
+    public void realizarVendas() throws IllegalAccessException {
         if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.")
+            throw new IllegalAccessException("Realize o login.");
         }
-        this.quantidadeVendas = quantidadeVendas;
+        this.quantidadeVendas++;
     }
 }
