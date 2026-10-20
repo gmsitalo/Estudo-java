@@ -1,10 +1,11 @@
 package com.github.gmsitalo.estudo.dio.herancaepolimorfismo.sistema;
 
-public class Atendente extends Funcionario{
-    private int valorCaixa;
+public class Atendente extends Funcionario {
+    private double valorCaixa;
 
     public Atendente(String nome, String email, String senha) {
         super(nome, email, senha);
+        this.valorCaixa = 0.0;
     }
 
     @Override
@@ -12,17 +13,23 @@ public class Atendente extends Funcionario{
         return false;
     }
 
-    public int fecharCaixa() throws IllegalAccessException {
-        if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.");
-        }
-        return valorCaixa;
-    }
-
-    public void receberPagamento(int valor) throws IllegalAccessException {
-        if (!this.isLogged()) {
-            throw new IllegalAccessException("Realize o login.");
+    public void receberPagamento(double valor) {
+        validarAutenticacao();
+        if (valor <= 0) {
+            throw new IllegalArgumentException("O valor recebido deve ser positivo.");
         }
         this.valorCaixa += valor;
+    }
+
+    public double fecharCaixa() {
+        validarAutenticacao();
+        double total = this.valorCaixa;
+        this.valorCaixa = 0.0; // Zera o caixa para o próximo fechamento/turno
+        return total;
+    }
+
+    public double getValorCaixa() {
+        validarAutenticacao();
+        return this.valorCaixa;
     }
 }
