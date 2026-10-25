@@ -16,7 +16,7 @@ Este repositório reúne o código que escrevo enquanto estudo Java, a partir de
 - [x] Estruturas de controle (condicionais e laços)
 - [x] Exercícios práticos
 - [x] Lista encadeada (estrutura de dados)
-- [ ] Orientação a Objetos (classes, herança, polimorfismo, encapsulamento)
+- [x] Orientação a Objetos (classes, herança, polimorfismo, encapsulamento)
 - [ ] Coleções (`List`, `Set`, `Map`)
 - [ ] Tratamento de exceções
 - [ ] Streams e expressões lambda
