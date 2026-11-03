@@ -5,8 +5,16 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class ProcessadorPedidos {
-    private final Consumer<Pedido> p1 = this::registrarLog;
-    private final Consumer<Pedido> p2 = this::notificarCliente;
+    private final Consumer<Pedido> p1 = new Consumer<Pedido>() {
+        @Override
+        public void accept(Pedido pedido) {
+            if(pedido == null) {
+                throw new IllegalArgumentException("O pedido não pode ser nulo.");
+            }
+            System.out.println("Enviando e-mail para " + pedido.cliente() + " no valor de R$ " + pedido.valor());
+        }
+    };
+    private final Consumer<Pedido> p2 = this::registrarLog;
     private final Consumer<Pedido> p3 = this::auditarValor;
     private static final BigDecimal LIMITE_AUDITORIA = BigDecimal.valueOf(1000);
 
